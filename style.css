@@ -35,16 +35,8 @@ body {
   overflow: hidden;
 }
 
-#node-network {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero > *:not(#node-network) {
+.mark,
+.keywords {
   position: relative;
   z-index: 1;
 }
@@ -56,9 +48,29 @@ body {
   gap: clamp(16px, 4vw, 28px);
 }
 
+.mark-orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  --icon-size: clamp(72px, 14vw, 110px);
+  width: calc(var(--icon-size) * 4.4);
+  height: calc(var(--icon-size) * 4.4);
+}
+
+.orbit-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .mark-icon {
-  width: clamp(56px, 12vw, 84px);
-  height: clamp(56px, 12vw, 84px);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  position: relative;
   flex-shrink: 0;
 }
 
