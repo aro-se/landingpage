@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Schlak</title>
+<meta name="description" content="Persönliche Seite von Alex Schlak — im Aufbau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <canvas id="node-network" aria-hidden="true"></canvas>
+    <div class="mark">
+      <svg class="mark-icon" viewBox="0 0 1090 1090" role="img" aria-label="AS Monogramm">
+        <g transform="matrix(1 0 0 -1 0 1090)">
+          <path fill-rule="evenodd" d="M545 55A490 490 0 1 0 545 1035A490 490 0 1 0 545 55Z M655.4 579.0C658.4 575.6 663.0 578.9 661.3 583.2L545.2 872.8C543.0 878.1 535.5 878.1 533.3 872.8L449.9 671.2C447.2 664.6 445.2 656.4 452.2 657.3C590.4 676.9 617.7 623.5 655.4 579.0Z M853.8 238.0C856.6 231.0 861.7 230.3 866.9 235.8C941.2 315.5 989.7 427.6 989.7 545.0C989.7 786.6 793.8 985.9 553.7 992.2C551.0 992.3 549.2 989.6 550.2 987.2Z M687.4 511.0C649.4 575.0 604.4 631.5 516.7 631.5C362.9 636.4 326.1 499.6 215.7 501.3C156.0 502.2 122.7 540.5 107.6 587.6C106.5 590.9 100.2 590.4 100.1 586.9C100.0 573.2 100.3 559.2 100.3 545.0C100.3 299.4 299.4 100.3 545.0 100.3C644.1 100.3 735.6 132.7 809.5 187.5C812.9 190.1 814.2 194.6 812.6 198.6Z M211.7 552.9C286.2 552.9 310.8 604.0 380.1 636.4C383.9 638.1 386.9 641.3 388.5 645.1L529.3 987.0C530.3 989.5 528.4 992.2 525.7 992.1C327.8 982.3 161.0 840.2 113.9 654.5C110.9 642.4 111.8 629.6 116.8 618.1C133.0 580.8 161.2 552.9 211.7 552.9Z"/>
+        </g>
+      </svg>
+      <div class="hairline"></div>
+      <div class="wordmark">
+        <span class="name">ALEX</span>
+        <span class="label">Personal Site</span>
+      </div>
+    </div>
+    <div class="keywords">
+      <div class="keyword-item">
+        <button class="keyword-toggle" type="button" aria-expanded="false" aria-controls="kw-leadership">Leadership</button>
+        <div class="keyword-detail" id="kw-leadership">
+          <div class="keyword-detail-inner">
+            <p>Teams über Europa, Georgien, Israel und Japan geführt — heute Fokus auf Europa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="keyword-item">
+        <button class="keyword-toggle" type="button" aria-expanded="false" aria-controls="kw-itops">IT Operations</button>
+        <div class="keyword-detail" id="kw-itops">
+          <div class="keyword-detail-inner">
+            <p>Enterprise-IT-Support über mehrere Standorte — stabil, strukturiert, skalierbar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="keyword-item">
+        <button class="keyword-toggle" type="button" aria-expanded="false" aria-controls="kw-innovation">Innovation</button>
+        <div class="keyword-detail" id="kw-innovation">
+          <div class="keyword-detail-inner">
+            <p>Zuhause: Homelab, Automatisierung, Löten, eigene Tools bauen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="cv" aria-labelledby="cv-heading">
+    <h2 class="cv-heading" id="cv-heading">Werdegang</h2>
+    <ol class="timeline">
+
+      <li class="timeline-item" id="item-wolt">
+        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-wolt">
+          <span class="timeline-logo">
+            <span class="logo-svg logo-wolt" aria-hidden="true"></span>
+            <span class="logo-svg logo-doordash" aria-hidden="true"></span>
+          </span>
+          <span class="timeline-label">Wolt &amp; DoorDash</span>
+          <span class="timeline-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-detail" id="detail-wolt">
+          <div class="timeline-detail-inner">
+            <div class="detail-head">
+              <span class="detail-role">Team Lead Enterprise Operations, Europe</span>
+              <span class="detail-dates">Juli 2025 – heute</span>
+            </div>
+            <ol class="subtimeline">
+              <li><span class="subtimeline-dates">Okt 2022 – Jun 2024</span><span class="subtimeline-role">IT Specialist</span></li>
+              <li><span class="subtimeline-dates">Jun 2024 – Jul 2025</span><span class="subtimeline-role">Global IT Support Lead</span></li>
+              <li><span class="subtimeline-dates">Jul 2025 – heute</span><span class="subtimeline-role">Team Lead Enterprise Operations, Europe</span></li>
+            </ol>
+            <p class="detail-note">Führung von IT-Support-Teams über mehrere europäische Standorte, mit Fokus auf Teamleistung, operative Stabilität und Stakeholder-Zusammenarbeit im internationalen Umfeld. Zuvor internationale Führungsverantwortung in Europa, Georgien, Israel und Japan. Datengetrieben, kein Micromanager — Vertrauen als Basis für Teamleistung.</p>
+            <p class="detail-note">Berlin. Seit 2022 Teil von DoorDash — Reporting an den DoorDash-Manager in den USA.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="timeline-item" id="item-heycar">
+        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-heycar">
+          <span class="timeline-logo">
+            <span class="logo-svg logo-heycar" aria-hidden="true"></span>
+          </span>
+          <span class="timeline-label">heycar</span>
+          <span class="timeline-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-detail" id="detail-heycar">
+          <div class="timeline-detail-inner">
+            <div class="detail-head">
+              <span class="detail-role">Werkstudent IT</span>
+              <span class="detail-dates">Juli 2021 – September 2022</span>
+            </div>
+            <p class="detail-note">heycar (VW Financial Services), Berlin.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="timeline-item" id="item-durstexpress">
+        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-durstexpress">
+          <span class="timeline-logo">
+            <span class="logo-svg logo-durstexpress" aria-hidden="true"></span>
+          </span>
+          <span class="timeline-label">Durstexpress</span>
+          <span class="timeline-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-detail" id="detail-durstexpress">
+          <div class="timeline-detail-inner">
+            <div class="detail-head">
+              <span class="detail-role">Werkstudent IT</span>
+              <span class="detail-dates">2017 – Juli 2021</span>
+            </div>
+            <p class="detail-note">Durstexpress (Oetker/Radeberger), Berlin.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="timeline-item" id="item-studium">
+        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-studium">
+          <span class="timeline-logo">
+            <span class="logo-svg logo-tu" aria-hidden="true"></span>
+          </span>
+          <span class="timeline-label">TU Berlin</span>
+          <span class="timeline-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-detail" id="detail-studium">
+          <div class="timeline-detail-inner">
+            <div class="detail-head">
+              <span class="detail-role">Kultur und Technik, Schwerpunkt Philosophie</span>
+              <span class="detail-dates">2015 – 2022</span>
+            </div>
+            <p class="detail-note">TU Berlin.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="timeline-item" id="item-bund">
+        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-bund">
+          <span class="timeline-logo">
+            <span class="logo-svg logo-bundeswehr" aria-hidden="true"></span>
+          </span>
+          <span class="timeline-label">Bundeswehr</span>
+          <span class="timeline-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="timeline-detail" id="detail-bund">
+          <div class="timeline-detail-inner">
+            <div class="detail-head">
+              <span class="detail-role">Freiwillig Wehrdienst Leistender (FWDL)</span>
+              <span class="detail-dates">2013 – 2015</span>
+            </div>
+            <p class="detail-note">EAKK-Zug, Sanitätsdienst · 23 Monate.</p>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <script src="network.js" defer></script>
+  <script src="cv.js" defer></script>
+</body>
+</html>
