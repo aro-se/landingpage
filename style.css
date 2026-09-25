@@ -79,12 +79,6 @@ body {
   fill: var(--fg);
 }
 
-.hairline {
-  width: 1px;
-  align-self: stretch;
-  background: var(--hairline);
-}
-
 .wordmark {
   display: flex;
   flex-direction: column;
@@ -191,10 +185,6 @@ body {
   .mark {
     flex-direction: column;
     gap: 14px;
-  }
-  .hairline {
-    width: 40px;
-    height: 1px;
   }
   .wordmark {
     align-items: center;

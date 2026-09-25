@@ -20,3 +20,12 @@ document.querySelectorAll('.timeline-toggle').forEach(function (btn) {
     logo.classList.add('pop');
   });
 });
+
+// the address is stored reversed and only assembled in the browser,
+// so simple scrapers reading the raw HTML never see it
+document.querySelectorAll('.js-mail').forEach(function (link) {
+  var addr = link.getAttribute('data-m').split('').reverse().join('');
+  link.href = 'mailto:' + addr;
+  link.title = addr;
+  link.removeAttribute('data-m');
+});
