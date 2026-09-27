@@ -158,16 +158,42 @@ body {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  /* two-line box with text sitting at the bottom, so one- and two-line
-     labels share a baseline and the texts below start level */
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 2.6em;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
   line-height: 1.3;
   text-align: center;
   color: var(--fg);
   transition: transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+/* two-line box with text sitting at the bottom, so one- and two-line
+   labels share a baseline and the texts below start level */
+.kw-label {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 2.6em;
+}
+
+/* same hairline chevron as the timeline: points down, flips up when open */
+.kw-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.keyword-item.is-open .kw-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.keyword-toggle:hover .kw-chevron,
+.keyword-toggle:focus-visible .kw-chevron {
+  border-color: var(--fg);
 }
 
 .keyword-toggle:hover,
@@ -225,8 +251,10 @@ body {
     display: none;
   }
   .keyword-toggle {
-    min-height: 0;
     font-size: 1.05rem;
+  }
+  .kw-label {
+    min-height: 0;
   }
 }
 
