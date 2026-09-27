@@ -83,14 +83,30 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  text-align: left;
   gap: 8px;
 }
 
 .name {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
   font-weight: 500;
   letter-spacing: 0.22em;
-  line-height: 1;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+/* one word per line keeps the block compact next to the orbit */
+.name span {
+  display: block;
+}
+
+.role {
+  margin: 2px 0 6px;
+  font-family: 'Geist', Helvetica, Arial, sans-serif;
+  font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .social-links {
@@ -181,13 +197,14 @@ body {
   color: var(--muted);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 760px) {
   .mark {
     flex-direction: column;
     gap: 14px;
   }
   .wordmark {
     align-items: center;
+    text-align: center;
   }
 }
 
