@@ -132,16 +132,14 @@ body {
   fill: currentColor;
 }
 
-/* three equal columns: in a max-content grid all 1fr tracks take the width
-   of the widest label, so labels and texts sit on one even rhythm */
+/* the two long labels break onto two lines, so all three labels are about
+   the same width and three equal columns keep every gap and width even */
 .keywords {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, clamp(12rem, 22vw, 17rem));
   align-items: start;
-  column-gap: clamp(1.5rem, 3vw, 3rem);
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
   row-gap: 1.25rem;
-  width: max-content;
   max-width: 100%;
 }
 
@@ -156,11 +154,18 @@ body {
   all: unset;
   cursor: pointer;
   font-family: 'Geist', Helvetica, Arial, sans-serif;
-  /* scales with the viewport so all three labels stay on one line in a row */
-  font-size: clamp(0.75rem, 1.6vw, 1.15rem);
+  font-size: clamp(0.9rem, 1.8vw, 1.15rem);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  /* two-line box with text sitting at the bottom, so one- and two-line
+     labels share a baseline and the texts below start level */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 2.6em;
+  line-height: 1.3;
+  text-align: center;
   color: var(--fg);
   transition: transform 0.25s ease, text-shadow 0.25s ease;
 }
@@ -181,8 +186,6 @@ body {
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.3s ease;
   width: 100%;
-  /* the text must not size the column, only fill it */
-  contain: inline-size;
 }
 
 .keyword-item.is-open .keyword-detail {
@@ -216,11 +219,13 @@ body {
     text-align: center;
   }
   .keywords {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    width: min(20rem, 100%);
+    grid-template-columns: min(20rem, 100%);
+  }
+  .kw-br {
+    display: none;
   }
   .keyword-toggle {
+    min-height: 0;
     font-size: 1.05rem;
   }
 }
