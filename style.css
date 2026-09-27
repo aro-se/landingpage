@@ -137,7 +137,7 @@ body {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: clamp(1.25rem, 4vw, 2.25rem);
+  gap: clamp(1.25rem, 5vw, 4rem);
 }
 
 .keyword-item {
@@ -173,7 +173,12 @@ body {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.3s ease;
-  width: min(15rem, 60vw);
+  --detail-w: min(15rem, 60vw);
+  width: var(--detail-w);
+  /* negative margins cancel the detail's width in the item's size, so each
+     item is only as wide as its label and the gaps between labels match;
+     the text still renders centred at full width */
+  margin-inline: calc(var(--detail-w) / -2);
 }
 
 .keyword-item.is-open .keyword-detail {
