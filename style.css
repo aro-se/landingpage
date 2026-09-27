@@ -132,25 +132,32 @@ body {
   fill: currentColor;
 }
 
+/* three equal columns: in a max-content grid all 1fr tracks take the width
+   of the widest label, so labels and texts sit on one even rhythm */
 .keywords {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(1.25rem, 5vw, 4rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  row-gap: 1.25rem;
+  width: max-content;
+  max-width: 100%;
 }
 
 .keyword-item {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
 }
 
 .keyword-toggle {
   all: unset;
   cursor: pointer;
   font-family: 'Geist', Helvetica, Arial, sans-serif;
-  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  /* scales with the viewport so all three labels stay on one line in a row */
+  font-size: clamp(0.75rem, 1.6vw, 1.15rem);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -173,12 +180,9 @@ body {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.3s ease;
-  --detail-w: min(15rem, 60vw);
-  width: var(--detail-w);
-  /* negative margins cancel the detail's width in the item's size, so each
-     item is only as wide as its label and the gaps between labels match;
-     the text still renders centred at full width */
-  margin-inline: calc(var(--detail-w) / -2);
+  width: 100%;
+  /* the text must not size the column, only fill it */
+  contain: inline-size;
 }
 
 .keyword-item.is-open .keyword-detail {
@@ -210,6 +214,14 @@ body {
   .wordmark {
     align-items: center;
     text-align: center;
+  }
+  .keywords {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    width: min(20rem, 100%);
+  }
+  .keyword-toggle {
+    font-size: 1.05rem;
   }
 }
 
