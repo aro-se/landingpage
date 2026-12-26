@@ -46,44 +46,84 @@ function fill(dots, dust) {
 
 /* ---------- monogram ---------- */
 
+// The outline of the logo as short straight pieces [x1, y1, x2, y2], from 0 to 1. Read
+// by hand, because asking the browser about thousands of points is slow on a phone.
+// The path knows M, L, C, Z and half circles (A), on a square of 1090 that is upside down.
+function outline(path) {
+  const pieces = [];
+  let at = [0, 0], start = at;
+  const lineTo = (x, y) => {
+    pieces.push([at[0] / 1090, 1 - at[1] / 1090, x / 1090, 1 - y / 1090]);
+    at = [x, y];
+  };
+  for (const [, command, rest] of path.matchAll(/([MLCAZ])([^MLCAZ]*)/g)) {
+    const n = (rest.match(/-?[\d.]+/g) ?? []).map(Number);
+    const [x0, y0] = at;
+    if (command === 'M') start = at = n;
+    if (command === 'L') lineTo(...n);
+    if (command === 'Z') lineTo(...start);
+    if (command === 'C') {
+      const curve = (a, b, c, d, t) => a * (1 - t) ** 3 + 3 * b * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + d * t ** 3;
+      for (let t = 1 / 16; t <= 1; t += 1 / 16) lineTo(curve(x0, n[0], n[2], n[4], t), curve(y0, n[1], n[3], n[5], t));
+    }
+    if (command === 'A') {
+      const x = (x0 + n[5]) / 2, y = (y0 + n[6]) / 2; // the centre of the circle
+      for (let i = 1; i <= 48; i++) {
+        const a = i / 48 * Math.PI, c = Math.cos(a), d = Math.sin(a);
+        lineTo(x + (x0 - x) * c + (y0 - y) * d, y + (y0 - y) * c - (x0 - x) * d);
+      }
+    }
+  }
+  return pieces;
+}
+
 // lays a honeycomb over the logo, spaced so that about `count` dots land inside it
-function monogram(count, size, mask, rnd) {
-  const { size: S, filled } = mask;
+function monogram(count, size, logo, rnd) {
+  const pieces = outline(logo);
+  // the filled stretches of one row, as [from, to]: every second crossing leaves the shape
+  const spans = (y) => pieces
+    .filter(([, y1, , y2]) => (y1 > y) !== (y2 > y))
+    .map(([x1, y1, x2, y2]) => x1 + (y - y1) / (y2 - y1) * (x2 - x1))
+    .sort((a, b) => a - b)
+    .flatMap((x, i, all) => (i % 2 ? [[all[i - 1], x]] : []));
+
   let area = 0;
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (filled(x, y)) area++;
+  for (let i = 0; i < 200; i++) for (const [from, to] of spans((i + 0.5) / 200)) area += (to - from) / 200;
 
   const step = Math.sqrt(area / (count * 0.866));
   const dots = [];
   let row = 0;
-  for (let y = step / 2; y < S; y += step * 0.866, row++) {
-    for (let x = step / 2 + (row % 2) * step / 2; x < S; x += step) {
-      if (!filled(Math.floor(x), Math.floor(y))) continue;
-      const u = (x / S * 2 - 1) / 0.9;
-      const v = (y / S * 2 - 1) / 0.9;
-      const light = u * 0.5 + v * 0.86; // copper comes in from the lower right
-      dots.push([
-        u * size, v * size, (rnd() - 0.5) * 0.12,
-        smooth(0.05, 0.8, light),
-        clamp(0.74 - 0.34 * light + 0.62 * smooth(0.1, 0.9, light) + 0.1 * rnd.bell(), 0.3, 1),
-        -1,
-      ]);
+  for (let y = step / 2; y < 1; y += step * 0.866, row++) {
+    const first = step / 2 + (row % 2) * step / 2;
+    for (const [from, to] of spans(y)) {
+      for (let x = first + Math.ceil((from - first) / step) * step; x < to; x += step) {
+        const u = (x * 2 - 1) / 0.9;
+        const v = (y * 2 - 1) / 0.9;
+        const light = u * 0.5 + v * 0.86; // copper comes in from the lower right
+        dots.push([
+          u * size, v * size, (rnd() - 0.5) * 0.12,
+          smooth(0.05, 0.8, light),
+          clamp(0.74 - 0.34 * light + 0.62 * smooth(0.1, 0.9, light) + 0.1 * rnd.bell(), 0.3, 1),
+          -1,
+        ]);
+      }
     }
   }
   return dots;
 }
 
-function mark({ mask }) {
+function mark({ logo }) {
   const rnd = random(7);
-  return fill(monogram(COUNT * 0.93, 0.93, mask, rnd), () => {
+  return fill(monogram(COUNT * 0.93, 0.93, logo, rnd), () => {
     const a = rnd() * TAU, r = 0.98 + Math.abs(rnd.bell()) * 0.5;
     return [Math.cos(a) * r, Math.sin(a) * r, rnd.bell() * 0.3, rnd() < 0.25 ? 1 : 0, 0.1 + rnd() * 0.35, -1];
   });
 }
 
 // the monogram again, smaller, sending out rings
-function signal({ mask }) {
+function signal({ logo }) {
   const rnd = random(11);
-  const dots = monogram(COUNT * 0.6, 0.4, mask, rnd);
+  const dots = monogram(COUNT * 0.6, 0.4, logo, rnd);
   [0.52, 0.64, 0.78, 0.94].forEach((r, ring) => {
     const n = Math.round(300 + r * 260);
     for (let i = 0; i < n; i++) {
@@ -316,7 +356,7 @@ function line({ track }) {
 
 const BUILD = { mark, globe, lanes, stack, line, signal };
 
-// mask = { size, filled(x, y) }: the monogram as a square grid
-export function buildForm(name, { mask, track }) {
-  return BUILD[name]({ mask, track });
+// logo: the path of the monogram as text; track: the career column, see line()
+export function buildForm(name, { logo, track }) {
+  return BUILD[name]({ logo, track });
 }

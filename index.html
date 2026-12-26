@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Schlak · Team Lead Enterprise Operations, Europe</title>
 <meta name="description" content="Alexander Schlak, Team Lead Enterprise Operations Europe at Wolt in Berlin. Leading IT service operations across more than 20 countries.">
 <link rel="canonical" href="https://schlak.it/">
@@ -29,196 +29,154 @@
   ]
 }
 </script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b1d20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css">
+<link rel="preload" href="fonts/archivo-v1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="boot.js"></script>
+<script type="module" src="main.js"></script>
+<link rel="modulepreload" href="cloud.js">
+<link rel="modulepreload" href="forms.js">
+<link rel="modulepreload" href="land.js">
 </head>
 <body>
-  <div class="bg" aria-hidden="true">
-    <div class="bg-light bg-light--a"></div>
-    <div class="bg-light bg-light--b"></div>
-    <div class="bg-grain"></div>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="cloud" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a href="#top" aria-label="Alexander Schlak, back to start">
+    <svg viewBox="0 0 1090 1090" aria-hidden="true">
+      <path id="logo" fill-rule="evenodd" transform="matrix(1 0 0 -1 0 1090)" d="M545 55A490 490 0 1 0 545 1035A490 490 0 1 0 545 55Z M655.4 579.0C658.4 575.6 663.0 578.9 661.3 583.2L545.2 872.8C543.0 878.1 535.5 878.1 533.3 872.8L449.9 671.2C447.2 664.6 445.2 656.4 452.2 657.3C590.4 676.9 617.7 623.5 655.4 579.0Z M853.8 238.0C856.6 231.0 861.7 230.3 866.9 235.8C941.2 315.5 989.7 427.6 989.7 545.0C989.7 786.6 793.8 985.9 553.7 992.2C551.0 992.3 549.2 989.6 550.2 987.2Z M687.4 511.0C649.4 575.0 604.4 631.5 516.7 631.5C362.9 636.4 326.1 499.6 215.7 501.3C156.0 502.2 122.7 540.5 107.6 587.6C106.5 590.9 100.2 590.4 100.1 586.9C100.0 573.2 100.3 559.2 100.3 545.0C100.3 299.4 299.4 100.3 545.0 100.3C644.1 100.3 735.6 132.7 809.5 187.5C812.9 190.1 814.2 194.6 812.6 198.6Z M211.7 552.9C286.2 552.9 310.8 604.0 380.1 636.4C383.9 638.1 386.9 641.3 388.5 645.1L529.3 987.0C530.3 989.5 528.4 992.2 525.7 992.1C327.8 982.3 161.0 840.2 113.9 654.5C110.9 642.4 111.8 629.6 116.8 618.1C133.0 580.8 161.2 552.9 211.7 552.9Z"/>
+    </svg>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#career">Career</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Every .slot is the place where the dot cloud takes a shape, see cloud.js -->
+<main id="main">
+
+<section class="hero">
+  <div class="slot" data-form="mark">
+    <svg class="still" viewBox="0 0 1090 1090" aria-hidden="true"><use href="#logo"/></svg>
   </div>
-
-  <div class="orb-stage" aria-hidden="true">
-    <div class="orb-inner">
-      <svg class="orb-mark" viewBox="0 0 1090 1090"><g transform="matrix(1 0 0 -1 0 1090)"><path fill-rule="evenodd" d="M545 55A490 490 0 1 0 545 1035A490 490 0 1 0 545 55Z M655.4 579.0C658.4 575.6 663.0 578.9 661.3 583.2L545.2 872.8C543.0 878.1 535.5 878.1 533.3 872.8L449.9 671.2C447.2 664.6 445.2 656.4 452.2 657.3C590.4 676.9 617.7 623.5 655.4 579.0Z M853.8 238.0C856.6 231.0 861.7 230.3 866.9 235.8C941.2 315.5 989.7 427.6 989.7 545.0C989.7 786.6 793.8 985.9 553.7 992.2C551.0 992.3 549.2 989.6 550.2 987.2Z M687.4 511.0C649.4 575.0 604.4 631.5 516.7 631.5C362.9 636.4 326.1 499.6 215.7 501.3C156.0 502.2 122.7 540.5 107.6 587.6C106.5 590.9 100.2 590.4 100.1 586.9C100.0 573.2 100.3 559.2 100.3 545.0C100.3 299.4 299.4 100.3 545.0 100.3C644.1 100.3 735.6 132.7 809.5 187.5C812.9 190.1 814.2 194.6 812.6 198.6Z M211.7 552.9C286.2 552.9 310.8 604.0 380.1 636.4C383.9 638.1 386.9 641.3 388.5 645.1L529.3 987.0C530.3 989.5 528.4 992.2 525.7 992.1C327.8 982.3 161.0 840.2 113.9 654.5C110.9 642.4 111.8 629.6 116.8 618.1C133.0 580.8 161.2 552.9 211.7 552.9Z"/></g></svg>
-    </div>
+  <div class="hero-text">
+    <h1>Alexander Schlak</h1>
+    <p class="lead">Team Lead Enterprise Operations, Europe at Wolt. I run IT support in more than 20 countries, from Berlin.</p>
+    <p class="go"><a class="btn" href="#career">See my career</a><a href="#contact">Write to me</a></p>
   </div>
+</section>
 
-  <main>
-    <section class="chapter chapter--hero" data-chapter="hero">
-      <div class="hero">
-        <h1 class="hero-name" data-reveal><span>Alexander</span> <span>Schlak</span></h1>
-        <p class="hero-role" data-reveal>Team Lead Enterprise Operations, Europe</p>
-        <div class="socials" data-reveal>
-          <a href="https://www.linkedin.com/in/alexander-schlak/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="https://github.com/aro-se" target="_blank" rel="noopener" aria-label="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
-          <a class="js-mail" href="#" data-m="ed.kalhcs@olleh" aria-label="E-mail" title="E-mail"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-        </div>
-      </div>
-      <p class="scroll-hint">Scroll</p>
-    </section>
+<section class="people" id="work">
+  <div class="slot" data-form="globe"></div>
+  <div>
+    <h2>A team from EMEA to APAC</h2>
+    <p class="intro">I give people ownership and room to operate, and stay close enough to the work to step in when it matters. Clear expectations, trust over control.</p>
+    <dl class="facts">
+      <div><dt>Hired myself</dt><dd>Six people in the European team, from entry level to senior</dd></div>
+      <div><dt>Also led</dt><dd>Teams in Georgia, Israel and Japan</dd></div>
+      <div><dt>Report to</dt><dd>DoorDash management in the US</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <section class="chapter" data-chapter="leadership" aria-labelledby="h-leadership">
-      <div class="chapter-body">
-        <p class="chapter-kicker" data-reveal>01</p>
-        <h2 class="chapter-title" id="h-leadership" data-reveal>International Leadership</h2>
-        <p class="chapter-text" data-reveal data-split>My team spans EMEA and APAC, and I’ve personally hired six members of the European team, from entry-level to senior roles. I care not only about individual experience, but about bringing together people with complementary strengths who work well as a team. My leadership style is hands-on: I give people ownership and room to operate, while staying close enough to the work to understand the reality on the ground and step in when it matters. Clear expectations, trust over control and shared accountability are at the core of how I lead.</p>
-      </div>
-    </section>
+<section class="ops">
+  <h2>Every request gets an owner</h2>
+  <div class="slot" data-form="lanes"></div>
+  <p class="ends"><span>Requests from more than 20 countries</span> <span>Sorted, owned, resolved</span></p>
+  <div class="two">
+    <p>I lead Wolt’s IT Service Desk operations. With my team I introduced ticket ownership roles that improved accountability and flow. For global IT leadership I’m the European point of contact, and complex issues escalate to me.</p>
+    <p>I also led the company-wide mobile carrier migration for Wolt Germany. It saves a six-figure sum every year.</p>
+  </div>
+</section>
 
-    <section class="chapter" data-chapter="operations" aria-labelledby="h-operations">
-      <div class="chapter-body">
-        <p class="chapter-kicker" data-reveal>02</p>
-        <h2 class="chapter-title" id="h-operations" data-reveal>IT Service Operations</h2>
-        <p class="chapter-text" data-reveal data-split>I lead Wolt’s IT Service Desk operations across more than 20 countries, focusing on service quality, clear ownership and reliable execution. Together with my team, I introduced ticket ownership roles that improved accountability and flow. As the European point of contact for global IT leadership and the escalation point for complex support issues, I help translate operational challenges into clear priorities and consistent service delivery across regions.</p>
-      </div>
-    </section>
+<section class="tech" id="projects">
+  <div>
+    <h2>At home I run my own infrastructure</h2>
+    <p class="intro">Three small machines hold my photos, documents and passwords, with encrypted backups and no open ports on the router. I also build <span class="nowrap">ESP32-based</span> hardware. Understand the system, reduce complexity, build what scales: I learned that here first.</p>
+    <ul class="list">
+      <li><a href="https://github.com/aro-se/homelab" target="_blank" rel="noopener">
+        <b>Homelab</b><span>How the three machines work together</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M17 7 7 17M8 7h9v9"/></svg></a></li>
+      <li><a href="https://github.com/aro-se/paperless-ai" target="_blank" rel="noopener">
+        <b>Document archive with local AI</b><span>Files itself, and no document leaves the house</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li><a href="https://github.com/aro-se/expense-tracker" target="_blank" rel="noopener">
+        <b>Expense tracker</b><span>iPhone app that reads receipts from a photo</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    </ul>
+  </div>
+  <div class="layers">
+    <div class="slot" data-form="stack"></div>
+    <ul><li>Local AI</li><li>Automation</li><li>Servers</li><li>Electronics</li></ul>
+  </div>
+</section>
 
-    <section class="chapter" data-chapter="technology" aria-labelledby="h-technology">
-      <div class="chapter-body">
-        <p class="chapter-kicker" data-reveal>03</p>
-        <h2 class="chapter-title" id="h-technology" data-reveal>Strategy &amp; Technology</h2>
-        <p class="chapter-text" data-reveal data-split>How can technology, automation and better systems make IT operations simpler and more scalable? That question drives me. I stay hands-on through my own infrastructure and projects spanning self-hosting, automation, local AI and embedded electronics, from a self-built AI-powered document archive to ESP32-based hardware projects. That technical curiosity shapes how I approach operational problems: understand the system, reduce complexity and build solutions that scale.</p>
-      </div>
-    </section>
-
-    <section class="chapter chapter--career" data-chapter="career" aria-labelledby="h-career">
-      <div class="chapter-body">
-        <p class="chapter-kicker" data-reveal>04</p>
-        <h2 class="chapter-title" id="h-career" data-reveal>Career</h2>
-        <ol class="timeline">
-
-      <li class="timeline-item" id="item-wolt">
-        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-wolt">
-          <span class="timeline-logo">
-            <span class="logo-svg logo-wolt" aria-hidden="true"></span>
-            <span class="logo-svg logo-doordash" aria-hidden="true"></span>
-          </span>
-          <span class="timeline-label">Wolt &amp; DoorDash</span>
-          <span class="timeline-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="timeline-detail" id="detail-wolt">
-          <div class="timeline-detail-inner">
-            <div class="detail-head">
-              <span class="detail-role">Team Lead Enterprise Operations, Europe</span>
-              <span class="detail-dates">Jul 2025 – present</span>
-            </div>
-            <ol class="subtimeline">
-              <li><span class="subtimeline-dates">Oct 2022 – Jun 2024</span><span class="subtimeline-role">IT Specialist</span></li>
-              <li><span class="subtimeline-dates">Jun 2024 – Jul 2025</span><span class="subtimeline-role">Global IT Support Lead</span></li>
-              <li><span class="subtimeline-dates">Jul 2025 – present</span><span class="subtimeline-role">Team Lead Enterprise Operations, Europe</span></li>
-            </ol>
-            <p class="detail-note">Leading IT support teams across multiple European sites, with a focus on team performance, operational stability and stakeholder collaboration in an international environment. Previously led teams across Europe, Georgia, Israel and Japan. Data-driven, not a micromanager: trust as the foundation for team performance.</p>
-            <p class="detail-note">Led a company-wide mobile carrier migration for Wolt Germany that delivered six-figure annual savings.</p>
-            <p class="detail-note">Berlin. Part of DoorDash since 2022, reporting to DoorDash management in the US.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="timeline-item" id="item-heycar">
-        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-heycar">
-          <span class="timeline-logo">
-            <span class="logo-svg logo-heycar" aria-hidden="true"></span>
-          </span>
-          <span class="timeline-label">heycar</span>
-          <span class="timeline-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="timeline-detail" id="detail-heycar">
-          <div class="timeline-detail-inner">
-            <div class="detail-head">
-              <span class="detail-role">Working Student, IT</span>
-              <span class="detail-dates">Jul 2021 – Sep 2022</span>
-            </div>
-            <p class="detail-note">heycar (VW Financial Services), Berlin.</p>
-            <p class="detail-note">I brought what I had built up at Durstexpress to heycar, where Windows and Mac laptops were still set up by hand, partly from USB sticks. I helped move away from that by taking care of app provisioning and SSO sign-ins for enterprise apps and streamlining onboarding. I also evaluated Jamf and Kandji in a test environment as a dedicated MDM for our Macs, which until then were managed through Meraki and later Intune. Day to day, I administered Microsoft Azure, Microsoft 365 and Endpoint Manager, Cisco Meraki VPN and networks, and Zoom Rooms, alongside first- and second-level support.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="timeline-item" id="item-durstexpress">
-        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-durstexpress">
-          <span class="timeline-logo">
-            <span class="logo-svg logo-durstexpress" aria-hidden="true"></span>
-          </span>
-          <span class="timeline-label">Durstexpress</span>
-          <span class="timeline-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="timeline-detail" id="detail-durstexpress">
-          <div class="timeline-detail-inner">
-            <div class="detail-head">
-              <span class="detail-role">Delivery Driver → Working Student, IT</span>
-              <span class="detail-dates">2017 – Jul 2021</span>
-            </div>
-            <p class="detail-note">Durstexpress (Oetker/Radeberger), Berlin.</p>
-            <p class="detail-note">I joined in the very early days as one of the first delivery drivers, when the company had around 30 people. Alongside driving, I started helping the six-person development team by setting up the drivers’ tablets, still by hand from a USB stick. Step by step I moved fully into IT, became the company’s first dedicated IT person, and a team grew around me. Along the way I ran first- and second-level support, device management across Windows, macOS, iOS and Android, and on- and offboarding, administered Microsoft Azure, Microsoft 365 and Endpoint Manager, and automated recurring work with PowerShell. I stayed until the end, when Oetker acquired Flaschenpost and merged Durstexpress into it.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="timeline-item" id="item-studium">
-        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-studium">
-          <span class="timeline-logo">
-            <span class="logo-svg logo-tu" aria-hidden="true"></span>
-          </span>
-          <span class="timeline-label">TU Berlin</span>
-          <span class="timeline-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="timeline-detail" id="detail-studium">
-          <div class="timeline-detail-inner">
-            <div class="detail-head">
-              <span class="detail-role">Culture and Technology studies, major in Philosophy</span>
-              <span class="detail-dates">2015 – 2022</span>
-            </div>
-            <p class="detail-note">TU Berlin. Studied alongside my first IT roles; paused in 2022 to focus on my career at Wolt.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="timeline-item" id="item-bund">
-        <button class="timeline-toggle" type="button" aria-expanded="false" aria-controls="detail-bund">
-          <span class="timeline-logo">
-            <span class="logo-svg logo-bundeswehr" aria-hidden="true"></span>
-          </span>
-          <span class="timeline-label">Bundeswehr</span>
-          <span class="timeline-chevron" aria-hidden="true"></span>
-        </button>
-        <div class="timeline-detail" id="detail-bund">
-          <div class="timeline-detail-inner">
-            <div class="detail-head">
-              <span class="detail-role">Voluntary Military Service (FWDL)</span>
-              <span class="detail-dates">2013 – 2015</span>
-            </div>
-            <p class="detail-note">German Armed Forces, EAKK platoon, medical service · 23 months. Assistant instructor in EAKK training courses.</p>
-          </div>
-        </div>
-      </li>
-
-    </ol>
-      </div>
-    </section>
-
-    <section class="chapter chapter--contact" data-chapter="contact" aria-labelledby="h-contact">
-      <div class="chapter-body">
-        <p class="chapter-kicker" data-reveal>05</p>
-        <h2 class="chapter-title" id="h-contact" data-reveal>Contact</h2>
-        <ul class="contact-links" data-reveal>
-          <li><a class="js-mail" href="#" data-m="ed.kalhcs@olleh" data-mail-text>E-mail</a></li>
-          <li><a href="https://www.linkedin.com/in/alexander-schlak/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/aro-se" target="_blank" rel="noopener">GitHub</a></li>
+<section class="career" id="career">
+  <h2>From delivery driver to team lead</h2>
+  <!-- data-node: the cloud puts a dot next to this row, 2 is a large one -->
+  <div class="track">
+    <div class="slot" data-form="line"></div>
+    <ol>
+      <li class="job">
+        <h3 data-node="2">Wolt &amp; DoorDash</h3>
+        <div class="logo" aria-hidden="true"><i class="wolt"></i><i class="doordash"></i></div>
+        <ul class="roles">
+          <li data-node="1"><span>2025 to today</span> Team Lead Enterprise Operations, Europe</li>
+          <li data-node="1"><span>2024 to 2025</span> Global IT Support Lead</li>
+          <li data-node="1"><span>2022 to 2024</span> IT Specialist</li>
         </ul>
-      </div>
-    </section>
-  </main>
+      </li>
+      <li class="job">
+        <h3 data-node="2">heycar</h3>
+        <div class="logo" aria-hidden="true"><i class="heycar"></i></div>
+        <ul class="roles"><li><span>2021 to 2022</span> Working student, IT</li></ul>
+        <p>Laptops were still set up by hand, partly from USB sticks. I helped replace that with app provisioning and single <span class="nowrap">sign-on</span>, and tested Jamf and Kandji for our Macs.</p>
+      </li>
+      <li class="job">
+        <h3 data-node="2">Durstexpress</h3>
+        <div class="logo" aria-hidden="true"><i class="durstexpress"></i></div>
+        <ul class="roles"><li><span>2017 to 2021</span> Delivery driver, then working student in IT</li></ul>
+        <p>I joined as one of the first drivers, when the company had around 30 people. I helped the developers with the drivers’ tablets, moved into IT step by step and became the company’s first dedicated IT person.</p>
+      </li>
+      <li class="job">
+        <h3 data-node="2">TU Berlin</h3>
+        <div class="logo" aria-hidden="true"><i class="tu-berlin"></i></div>
+        <ul class="roles"><li><span>2015 to 2022</span> Culture and Technology, major in Philosophy</li></ul>
+        <p>Alongside my first IT jobs. Paused in 2022 to focus on Wolt.</p>
+      </li>
+      <li class="job">
+        <h3 data-node="2">Bundeswehr</h3>
+        <div class="logo" aria-hidden="true"><i class="bundeswehr"></i></div>
+        <ul class="roles"><li><span>2013 to 2015</span> Voluntary military service, medical</li></ul>
+        <p>23 months, and assistant instructor in training courses.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
-  <script src="cv.js" defer></script>
-  <script type="module" src="scroll.js"></script>
+<section class="end" id="contact">
+  <div class="slot" data-form="signal">
+    <svg class="still" viewBox="0 0 1090 1090" aria-hidden="true"><use href="#logo"/></svg>
+  </div>
+  <div>
+    <h2>Write to me</h2>
+    <!-- the address is stored backwards; main.js and the stylesheet turn it around -->
+    <p><a class="mail js-mail" href="#contact" data-m="ed.kalhcs@olleh">ed.kalhcs@olleh</a></p>
+    <p class="more">
+      <a href="https://www.linkedin.com/in/alexander-schlak/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/aro-se" target="_blank" rel="me noopener">GitHub</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>This page is served from a mini PC at my home in Berlin.</footer>
 </body>
 </html>
