@@ -174,18 +174,19 @@ section { padding: clamp(4.5rem, 12vh, 8.75rem) var(--gap); }
 .people .slot { width: min(60vw, 112svh); aspect-ratio: 1; margin-left: -15vw; }
 .facts { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .facts div {
-  display: grid;
-  grid-template-columns: 9.5em minmax(0, 1fr);
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
   padding: .875rem 0;
   border-bottom: 1px solid var(--line);
 }
-.facts dt { color: var(--soft); }
+.facts dt { flex: none; width: 9.5em; color: var(--soft); }
+.facts dd { flex: 1 1 9em; }
 
 /* ---------- service desk: the lanes ---------- */
 
 .ops .slot {
-  width: 100vw;
+  width: calc(100% + 2 * var(--gap));
   height: clamp(16rem, 46svh, 27.5rem);
   margin: clamp(1.75rem, 5vh, 3.5rem) calc(var(--gap) * -1) .625rem;
 }
@@ -326,15 +327,12 @@ footer {
 /* ---------- phones and small tablets, 900 and 520 pixels ---------- */
 
 @media (max-width: 56.25em) {
-  .hero, .people, .tech, .end, .two { grid-template-columns: minmax(0, 1fr); }
-  .hero { align-content: end; gap: 1.375rem; padding-block: 5.25rem 2.75rem; }
-  .hero .slot, .hero-text, .end .slot { grid-column: 1; grid-row: auto; }
-  .hero .slot { width: min(46svh, 86vw); }
+  .people, .tech, .end, .two { grid-template-columns: minmax(0, 1fr); }
   .people { min-height: 0; overflow-x: clip; }
   .people .slot { width: 118vw; max-width: 47.5rem; margin: -6vw 0 -8vw -22vw; }
-  .facts div { grid-template-columns: 7.5em minmax(0, 1fr); }
+  .facts dt { width: 7.5em; }
   .tech { min-height: 0; }
-  .layers { order: -1; justify-self: start; width: min(69vw, 28.75rem); margin: 0; }
+  .layers { order: -1; justify-self: start; width: min(100% - 5.6rem, 28.75rem); margin: 0; }
   .layers li { left: 98%; font-size: .94rem; }
   .job { grid-template-columns: minmax(0, 1fr) auto; gap: .375rem .875rem; }
   .job p, .roles { grid-column: 1 / -1; }
@@ -342,7 +340,18 @@ footer {
   .roles li + li { margin-top: .625rem; }
   .logo i { height: calc(var(--height) * .8); }
   .logo i + i { display: none; }
-  .end .slot { order: -1; width: min(80vw, 46svh); }
+  .end .slot { grid-column: 1; grid-row: auto; order: -1; width: min(80vw, 46svh); }
+}
+/* held upright: the text comes first in getting room, the monogram takes what is left */
+@media (max-width: 56.25em) and (orientation: portrait) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(9rem, 1fr) auto;
+    gap: 1.375rem;
+    padding-block: 5.25rem 2.75rem;
+  }
+  .hero .slot, .hero-text { grid-column: 1; grid-row: auto; }
+  .hero .slot { align-self: end; width: auto; height: 100%; max-height: min(46svh, 86vw); }
 }
 @media (max-width: 32.5em) {
   nav a:nth-child(2) { display: none; }
@@ -353,9 +362,9 @@ footer {
 
 /* boot.js sets the class "cloud" when the dots can run. Without it the monogram stands
    still, the career keeps a plain line, and the other shapes make room for the text. */
-.still { display: block; width: 100%; fill: var(--ink); }
+.still { display: block; width: 100%; opacity: .9; }
 .cloud .still { display: none; }
-html:not(.cloud) :is(#cloud, .people .slot, .ops .slot, .layers) { display: none; }
+html:not(.cloud) :is(#cloud, .people .slot, .ops .slot, .ends, .layers) { display: none; }
 html:not(.cloud) :is(.people, .tech) { min-height: 0; grid-template-columns: minmax(0, 1fr); }
 html:not(.cloud) .track .slot {
   left: .9rem;
