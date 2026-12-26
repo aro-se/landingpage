@@ -191,12 +191,30 @@ section { padding: clamp(4.5rem, 12vh, 8.75rem) var(--gap); }
 }
 .ends { display: flex; justify-content: space-between; gap: 1.5rem; max-width: none; color: var(--soft); }
 .ends span:last-child { color: var(--copper); text-align: right; }
+.gains {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2.25rem, 7vh, 4.5rem);
+}
+.gains li { min-width: min-content; }
+.gains b {
+  display: block;
+  font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+  font-stretch: 110%;
+  font-weight: 460;
+  line-height: 1.1;
+  letter-spacing: -.024em;
+  white-space: nowrap;
+}
+.gains span { display: block; max-width: 17em; margin-top: .5rem; color: var(--soft); text-wrap: balance; }
 .two {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 6vw, 6rem);
   margin-top: clamp(2.25rem, 7vh, 4.5rem);
 }
+.two p + p { margin-top: 1.1rem; }
 
 /* ---------- home: the stack ---------- */
 
@@ -323,7 +341,7 @@ footer {
   .list a:hover :is(b, svg) { color: var(--copper); }
 }
 
-/* ---------- phones and small tablets, 900 and 520 pixels ---------- */
+/* ---------- phones and small tablets, 900, 700 and 520 pixels ---------- */
 
 @media (max-width: 56.25em) {
   .people, .tech, .end, .two { grid-template-columns: minmax(0, 1fr); }
@@ -351,6 +369,9 @@ footer {
   }
   .hero .slot, .hero-text { grid-column: 1; grid-row: auto; }
   .hero .slot { align-self: end; width: auto; height: 100%; max-height: min(46svh, 86vw); }
+}
+@media (max-width: 43.75em) {
+  .gains { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 32.5em) {
   nav a:nth-child(2) { display: none; }
